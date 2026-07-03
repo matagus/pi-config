@@ -1,0 +1,23 @@
+{
+  "packages": [
+    "npm:context-mode",
+    "npm:pi-web-access",
+    "npm:pi-session-manager",
+    "npm:pi-scroll"
+  ],
+  "compaction": {
+    "enabled": false
+  },
+  "theme": "dark",
+  "tuiMode": "regular",
+  "hideThinkingBlock": false,
+  "defaultThinkingLevel": "off",
+  "autoSessionTitles": {
+    "enabled": true
+  },
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "treeFilterMode": "all",
+  "fullscreenExitOutput": "resume-hint"
+}
