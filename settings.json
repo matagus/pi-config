@@ -3,7 +3,8 @@
     "npm:context-mode",
     "npm:pi-web-access",
     "npm:pi-session-manager",
-    "npm:pi-scroll"
+    "npm:pi-scroll",
+    "npm:pi-prompt-template-model"
   ],
   "compaction": {
     "enabled": false
