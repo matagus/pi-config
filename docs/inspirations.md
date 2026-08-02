@@ -1,0 +1,44 @@
+# Inspirations
+
+Setups I studied and what I took from each. I copy or adapt code with the
+author named here and in the commit message. This list grows as I adopt things.
+
+## The setups I compared
+
+1. **[tomiroth/dotfiles](https://github.com/tomiroth/dotfiles)** — minimalist and
+   TUI-heavy. Only a handful of packages; the rest is small custom extensions.
+   Config managed with GNU Stow and a clean filter that strips machine-local keys
+   from `settings.json`. Lesson: build your own small tools instead of installing
+   everything, and keep secrets out with a clean filter.
+
+
+
+2. **[vedang/dotagents](https://github.com/vedang/dotagents)** — the power user.
+   Multi-provider, a skill catalog, symlinks from a separate config directory.
+   Lesson: a catalog and symlinks scale, but watch for absolute paths in
+   generated files.
+
+3. **[setwhite/pi-setup](https://github.com/setwhite/pi-setup)** — the
+   beginner-friendly starter kit. Placeholders like `<your-provider>` instead of
+   real values, and a great `AGENTS.md` template. Lesson: placeholders make a
+   config safe to share.
+
+4. **[DeepakNess — Setting Up and Using the Pi Coding Agent](https://deepakness.com/blog/pi-agent-setup/)**
+   — the deliberate minimalist. Two packages, a couple of hand-written
+   extensions, and a rule to uninstall anything that doesn't earn its place.
+   Lesson: "The simpler the setup, the better." Audit packages regularly.
+
+## What I'm taking from all of them
+
+- **Turn on compaction and retry.** Almost every public setup enables both; mine
+  had them off. This commit turns them on.
+- **Write an `AGENTS.md`.** Global working rules, in plain English.
+- **Fewer, well-chosen packages + small custom extensions.** I'll audit what I
+  actually use instead of collecting packages.
+- **Keep secrets and machine-local state out.** No `auth.json`, no `models.json`,
+  no model/provider keys in `settings.json`, no absolute home paths.
+- **Attribute what I copy.** Anything adopted names its author here and in the
+  commit message.
+
+Specific adoptions are credited in the commits that add them and listed below as
+they land.
