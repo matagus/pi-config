@@ -4,7 +4,10 @@
     "npm:pi-web-access",
     "npm:pi-session-manager",
     "npm:pi-scroll",
-    "npm:pi-prompt-template-model"
+    "npm:pi-prompt-template-model",
+    "npm:@narumitw/pi-github-pr",
+    "npm:pi-pr-review",
+    "npm:pi-worktrees"
   ],
   "compaction": {
     "enabled": true
