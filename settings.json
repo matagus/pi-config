@@ -7,7 +7,9 @@
     "npm:pi-prompt-template-model",
     "npm:@narumitw/pi-github-pr",
     "npm:pi-pr-review",
-    "npm:pi-worktrees"
+    "npm:pi-worktrees",
+    "npm:pi-herdr-agents",
+    "npm:pi-herdr-status"
   ],
   "compaction": {
     "enabled": true

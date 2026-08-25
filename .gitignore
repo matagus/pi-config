@@ -11,3 +11,8 @@ node_modules/
 
 # pi-web-access fetch cache.
 web-search-cache/
+
+# Subagent / herdr memory state (pi-herdr-agents).
+memory/
+projects-memory/
+pi-hermes-memory/
