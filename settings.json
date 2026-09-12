@@ -9,7 +9,8 @@
     "npm:pi-pr-review",
     "npm:pi-worktrees",
     "npm:pi-herdr-agents",
-    "npm:pi-herdr-status"
+    "npm:pi-herdr-status",
+    "npm:@thunstack/pi-task-list"
   ],
   "compaction": {
     "enabled": true
