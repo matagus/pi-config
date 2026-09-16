@@ -11,19 +11,24 @@ author named here and in the commit message. This list grows as I adopt things.
    from `settings.json`. Lesson: build your own small tools instead of installing
    everything, and keep secrets out with a clean filter.
 
+2. **[mrgoonie/zuey-pi-setup](https://github.com/mrgoonie/zuey-pi-setup)** — the
+   "export everything" approach. A config mirror with backup/restore scripts, an
+   exclusion manifest, and a verification step. Compaction and retry both on.
+   Lesson: a formal backup/restore workflow and an explicit exclusion list keep a
+   big setup portable.
 
 
-2. **[vedang/dotagents](https://github.com/vedang/dotagents)** — the power user.
+3. **[vedang/dotagents](https://github.com/vedang/dotagents)** — the power user.
    Multi-provider, a skill catalog, symlinks from a separate config directory.
    Lesson: a catalog and symlinks scale, but watch for absolute paths in
    generated files.
 
-3. **[setwhite/pi-setup](https://github.com/setwhite/pi-setup)** — the
+4. **[setwhite/pi-setup](https://github.com/setwhite/pi-setup)** — the
    beginner-friendly starter kit. Placeholders like `<your-provider>` instead of
    real values, and a great `AGENTS.md` template. Lesson: placeholders make a
    config safe to share.
 
-4. **[DeepakNess — Setting Up and Using the Pi Coding Agent](https://deepakness.com/blog/pi-agent-setup/)**
+5. **[DeepakNess — Setting Up and Using the Pi Coding Agent](https://deepakness.com/blog/pi-agent-setup/)**
    — the deliberate minimalist. Two packages, a couple of hand-written
    extensions, and a rule to uninstall anything that doesn't earn its place.
    Lesson: "The simpler the setup, the better." Audit packages regularly.

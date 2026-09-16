@@ -10,7 +10,9 @@
     "npm:pi-worktrees",
     "npm:pi-herdr-agents",
     "npm:pi-herdr-status",
-    "npm:@thunstack/pi-task-list"
+    "npm:@thunstack/pi-task-list",
+    "git:github.com/edxeth/pi-auto-session-titles",
+    "npm:pi-session-finder"
   ],
   "compaction": {
     "enabled": true
