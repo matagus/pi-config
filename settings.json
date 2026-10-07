@@ -12,7 +12,8 @@
     "npm:pi-herdr-status",
     "npm:@thunstack/pi-task-list",
     "git:github.com/edxeth/pi-auto-session-titles",
-    "npm:pi-session-finder"
+    "npm:pi-session-finder",
+    "npm:@narumitw/pi-lsp"
   ],
   "compaction": {
     "enabled": true
