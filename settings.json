@@ -13,7 +13,9 @@
     "npm:@thunstack/pi-task-list",
     "git:github.com/edxeth/pi-auto-session-titles",
     "npm:pi-session-finder",
-    "npm:@narumitw/pi-lsp"
+    "npm:@narumitw/pi-lsp",
+    "git:github.com/lmilojevicc/pi-zentui",
+    "npm:@heyhuynhgiabuu/pi-pretty"
   ],
   "compaction": {
     "enabled": true
