@@ -15,7 +15,10 @@
     "npm:pi-session-finder",
     "npm:@narumitw/pi-lsp",
     "git:github.com/lmilojevicc/pi-zentui",
-    "npm:@heyhuynhgiabuu/pi-pretty"
+    "npm:@heyhuynhgiabuu/pi-pretty",
+    "npm:visual-explainer",
+    "npm:@jakeryderv/pi-artifacts",
+    "npm:pi-markdown-preview"
   ],
   "compaction": {
     "enabled": true
