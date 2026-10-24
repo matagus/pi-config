@@ -17,18 +17,22 @@ author named here and in the commit message. This list grows as I adopt things.
    Lesson: a formal backup/restore workflow and an explicit exclusion list keep a
    big setup portable.
 
+3. **[logxdx/pi-config](https://github.com/logxdx/pi-config)** — the repo *is*
+   `~/.pi`. Lots of custom extensions for safety and context control, plus
+   subagents. Lesson: small guard extensions are cheap and worth writing; but a
+   direct clone needs discipline to keep generated state and secrets out.
 
-3. **[vedang/dotagents](https://github.com/vedang/dotagents)** — the power user.
+4. **[vedang/dotagents](https://github.com/vedang/dotagents)** — the power user.
    Multi-provider, a skill catalog, symlinks from a separate config directory.
    Lesson: a catalog and symlinks scale, but watch for absolute paths in
    generated files.
 
-4. **[setwhite/pi-setup](https://github.com/setwhite/pi-setup)** — the
+5. **[setwhite/pi-setup](https://github.com/setwhite/pi-setup)** — the
    beginner-friendly starter kit. Placeholders like `<your-provider>` instead of
    real values, and a great `AGENTS.md` template. Lesson: placeholders make a
    config safe to share.
 
-5. **[DeepakNess — Setting Up and Using the Pi Coding Agent](https://deepakness.com/blog/pi-agent-setup/)**
+6. **[DeepakNess — Setting Up and Using the Pi Coding Agent](https://deepakness.com/blog/pi-agent-setup/)**
    — the deliberate minimalist. Two packages, a couple of hand-written
    extensions, and a rule to uninstall anything that doesn't earn its place.
    Lesson: "The simpler the setup, the better." Audit packages regularly.
@@ -47,3 +51,12 @@ author named here and in the commit message. This list grows as I adopt things.
 
 Specific adoptions are credited in the commits that add them and listed below as
 they land.
+
+## Adopted code
+
+Code I copied or adapted, with the author named.
+
+- **bash-guard** — adopted from
+  [logxdx/pi-config](https://github.com/logxdx/pi-config)
+  (`agent/extensions/bash-guard`). Author: logxdx. Confirms dangerous shell
+  commands before they run.
