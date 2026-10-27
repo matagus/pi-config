@@ -60,3 +60,7 @@ Code I copied or adapted, with the author named.
   [logxdx/pi-config](https://github.com/logxdx/pi-config)
   (`agent/extensions/bash-guard`). Author: logxdx. Confirms dangerous shell
   commands before they run.
+- **output-guard** — adopted from
+  [logxdx/pi-config](https://github.com/logxdx/pi-config)
+  (`agent/extensions/output-guard`). Author: logxdx. Spills large tool results
+  to a file and keeps only a head/tail preview in context.
