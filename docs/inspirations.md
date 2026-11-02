@@ -64,3 +64,8 @@ Code I copied or adapted, with the author named.
   [logxdx/pi-config](https://github.com/logxdx/pi-config)
   (`agent/extensions/output-guard`). Author: logxdx. Spills large tool results
   to a file and keeps only a head/tail preview in context.
+
+- **rewind** — adopted from
+  [logxdx/pi-config](https://github.com/logxdx/pi-config)
+  (`agent/extensions/rewind`). Author: logxdx. Checkpoints before each prompt
+  and restores code/conversation to an earlier point.
