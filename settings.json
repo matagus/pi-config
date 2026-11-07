@@ -18,7 +18,8 @@
     "npm:@heyhuynhgiabuu/pi-pretty",
     "npm:visual-explainer",
     "npm:@jakeryderv/pi-artifacts",
-    "npm:pi-markdown-preview"
+    "npm:pi-markdown-preview",
+    "npm:pi-bookmark"
   ],
   "compaction": {
     "enabled": true
