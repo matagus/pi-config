@@ -28,6 +28,9 @@
     "enabled": true,
     "maxRetries": 3
   },
+  "defaultTools": [
+    "+codemode"
+  ],
   "theme": "dark",
   "tuiMode": "regular",
   "hideThinkingBlock": false,
