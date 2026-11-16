@@ -120,6 +120,16 @@ function analyzeSegment(seg: Token[]): Risk | null {
 			severity = "high";
 			reasons.push("git gc --prune (can permanently delete objects)");
 		}
+		// My additions: force-deleting a branch and dropping stashes are easy to
+		// do by accident and hard to undo, so confirm them explicitly.
+		if (sub === "branch" && (subArgs.includes("-D") || subArgs.includes("--force"))) {
+			severity = "high";
+			reasons.push("git branch -D (force-delete a branch, even if unmerged)");
+		}
+		if (sub === "stash" && (subArgs[0] === "drop" || subArgs[0] === "clear")) {
+			severity = severity === "high" ? "high" : "medium";
+			reasons.push("git stash drop/clear (discards stashed changes)");
+		}
 	}
 
 	// truncate

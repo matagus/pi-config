@@ -24,10 +24,10 @@ import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
 const CHARS_PER_TOKEN = 3.5;
 const WINDOW_RATIO = 0.05;
 const MIN_TOKENS = 1500;
-const MAX_TOKENS = 6000;
+const MAX_TOKENS = 5000;
 const DEFAULT_WINDOW = 32768;
 const FOLD_WIDTH = 300;
-const MAX_PREVIEW_CHARS = 4000;
+const MAX_PREVIEW_CHARS = 2500;
 const PAGE_LINES = 150;
 const KEEP_MS = 2 * 24 * 60 * 60 * 1000;
 
