@@ -19,7 +19,9 @@
     "npm:visual-explainer",
     "npm:@jakeryderv/pi-artifacts",
     "npm:pi-markdown-preview",
-    "npm:pi-bookmark"
+    "npm:pi-bookmark",
+    "npm:pi-loop-police",
+    "npm:cc-safety-net"
   ],
   "compaction": {
     "enabled": true
