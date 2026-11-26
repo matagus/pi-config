@@ -22,7 +22,6 @@ building this repo. Newest entries at the bottom.
 
 Every public setup I compared enables compaction and retry; mine had them off.
 I'm turning them on here.
-
 ## Codemode (this commit)
 
 pi 0.99.0 (Sep 29) shipped codemode: a sandboxed JavaScript runtime that batches
@@ -31,3 +30,14 @@ tool calls and keeps large output out of the context window. I'm enabling it now
 feature didn't exist yet. The bash-guard and output-guard extensions I adopted
 earlier pair well with it: codemode batches calls, the guards keep them safe and
 lean.
+
+## Work-skill ports (from my work backups)
+
+Each work skill is a decision: port (generalize + scrub) or skip. Ports remove
+work-specific repos, paths, ticketing and tooling so they read as generic,
+useful workflows.
+
+- **implement-ticket — deferred.** I want to port it, but generalized to any OS,
+  any ticketing system and any documentation system. It is a complex port (five
+  subagents, shared conventions, slice scripts), so I am leaving it for later
+  rather than shipping a half-scrubbed version.
