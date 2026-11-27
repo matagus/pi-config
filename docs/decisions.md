@@ -41,3 +41,5 @@ useful workflows.
   any ticketing system and any documentation system. It is a complex port (five
   subagents, shared conventions, slice scripts), so I am leaving it for later
   rather than shipping a half-scrubbed version.
+- **pr-review-fix — deferred.** Same reasoning as implement-ticket: a multi-agent
+  port worth doing properly later, not rushed now.
