@@ -43,3 +43,7 @@ useful workflows.
   rather than shipping a half-scrubbed version.
 - **pr-review-fix — deferred.** Same reasoning as implement-ticket: a multi-agent
   port worth doing properly later, not rushed now.
+- **pr-review-approve — ported.** Generalized to pi (subagents, the review-pr
+  prompt, ask_user_question) and scrubbed of work repos, paths and tooling. The
+  review -> adversarial verify -> draft -> wait-for-OK -> post-one-review flow is
+  kept, including the default-to-unblocking-the-author heuristic.
