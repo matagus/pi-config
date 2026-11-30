@@ -47,3 +47,17 @@ useful workflows.
   prompt, ask_user_question) and scrubbed of work repos, paths and tooling. The
   review -> adversarial verify -> draft -> wait-for-OK -> post-one-review flow is
   kept, including the default-to-unblocking-the-author heuristic.
+- **deploy-to — skipped.** Work-only deployment tagging; not useful to publish.
+- **create-incident-ticket — skipped.** Tied to internal incident tooling; nothing
+  generic enough to share without rewriting it entirely.
+- **explain-diff (work skill) — reviewed, not ported.** My explain-diff prompt
+  already carries its substance (it is clearly derived from it) and is adapted to
+  pi's artifact tools. I adopted its one nicety: give the artifact a short name and
+  a one-sentence description. No standalone skill needed.
+- **deploy-watch — deferred, worth revisiting.** Very useful in my daily work,
+  visual and user-friendly. Reconsider porting it later (generalize the monitoring
+  tool).
+- **Cursor-era skills (orchestrate-jira, analyze-my-chats, onboarding,
+  upgrading-python-django, fix-gh-issue) — skipped for now.** Superseded by pi
+  equivalents or not needed publicly. analyze-my-chats is the ancestor of
+  session-digest, which I already have.
