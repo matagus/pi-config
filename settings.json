@@ -21,7 +21,8 @@
     "npm:pi-markdown-preview",
     "npm:pi-bookmark",
     "npm:pi-loop-police",
-    "npm:cc-safety-net"
+    "npm:cc-safety-net",
+    "npm:@jyooi/pi-ask-user-question"
   ],
   "compaction": {
     "enabled": true
