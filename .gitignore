@@ -16,3 +16,9 @@ web-search-cache/
 memory/
 projects-memory/
 pi-hermes-memory/
+
+# web-qa v1 Python runtime and evidence.
+__pycache__/
+.venv/
+*.pyc
+web-qa-runs/
