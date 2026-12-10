@@ -77,3 +77,8 @@ Code I copied or adapted, with the author named.
   [tomiroth/dotfiles](https://github.com/tomiroth/dotfiles)
   (`dot-pi/agent/skills/task-breakdown`). Author: tomiroth. Breaks a task into an
   ephemeral Markdown checklist and works through it one step at a time.
+- **opencode-go-usage.ts (inspiration for /usage)** — my /usage extension was
+  inspired by [tomiroth/dotfiles](https://github.com/tomiroth/dotfiles)
+  (`dot-pi/agent/extensions/opencode-go-usage.ts`), author tomiroth, which shows
+  subscription usage inside pi. My version is provider-agnostic and accumulates
+  locally from pi's usage events.

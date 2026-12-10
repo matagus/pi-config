@@ -61,3 +61,12 @@ useful workflows.
   upgrading-python-django, fix-gh-issue) — skipped for now.** Superseded by pi
   equivalents or not needed publicly. analyze-my-chats is the ancestor of
   session-digest, which I already have.
+
+## /usage v1 and the Token Plan quota question
+
+I checked whether the Qwen Cloud Token Plan exposes a quota/usage API endpoint.
+Usage and quota are shown in the console only; no public REST endpoint is
+documented. So /usage v1 accumulates locally from pi's per-message usage events,
+keeps per-model daily totals in a gitignored JSON file, and shows a footer widget.
+No live plan-budget display. The raw v0 was my own code; tomiroth's
+opencode-go-usage.ts (Nov 22) inspired the footer-widget version.

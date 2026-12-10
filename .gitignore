@@ -22,3 +22,7 @@ __pycache__/
 .venv/
 *.pyc
 web-qa-runs/
+
+# Local usage history written by the /usage extension.
+extensions/usage-history.json
+.usage-history.json
