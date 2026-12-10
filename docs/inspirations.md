@@ -69,3 +69,11 @@ Code I copied or adapted, with the author named.
   [logxdx/pi-config](https://github.com/logxdx/pi-config)
   (`agent/extensions/rewind`). Author: logxdx. Checkpoints before each prompt
   and restores code/conversation to an earlier point.
+- **commit-staged** — adopted from
+  [tomiroth/dotfiles](https://github.com/tomiroth/dotfiles)
+  (`dot-pi/agent/skills/commit-staged`). Author: tomiroth. Reviews staged changes,
+  drafts the commit message, and waits for explicit approval before committing.
+- **task-breakdown** — adopted from
+  [tomiroth/dotfiles](https://github.com/tomiroth/dotfiles)
+  (`dot-pi/agent/skills/task-breakdown`). Author: tomiroth. Breaks a task into an
+  ephemeral Markdown checklist and works through it one step at a time.
