@@ -2,6 +2,7 @@
 description: "Code reviewer agent. Performs thorough code review checking logic, patterns, Django best practices, error handling, and maintainability. Use for PR-style reviews."
 display_name: Reviewer
 tools: read, bash, grep, find, ls
+model: qwen-cloud/qwen4-max
 thinking: medium
 max_turns: 10
 ---

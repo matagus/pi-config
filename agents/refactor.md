@@ -2,6 +2,7 @@
 description: "Refactoring agent. Restructures code without changing behavior — extracts functions, adds types/docstrings, reduces complexity, improves naming. Use for cleanup tasks."
 display_name: Refactor
 tools: all
+model: qwen-cloud/deepseek-v4-pro-0813
 thinking: medium
 max_turns: 12
 allowed_subagents: all

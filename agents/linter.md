@@ -2,6 +2,7 @@
 description: "Linting and formatting agent. Runs ruff, mypy, or other configured linters, reports issues, and can auto-fix when instructed. Use for code quality checks."
 display_name: Linter
 tools: read, bash, grep, find, ls, edit, write
+model: qwen-cloud/qwen3.8-flash
 thinking: minimal
 max_turns: 8
 ---

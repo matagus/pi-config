@@ -2,6 +2,7 @@
 description: "Documentation agent. Writes and updates README files, docstrings, API docs, and inline comments. Use for documentation tasks."
 display_name: Documenter
 tools: all
+model: qwen-cloud/deepseek-v4-flash-0731
 thinking: minimal
 max_turns: 10
 ---

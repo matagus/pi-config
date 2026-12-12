@@ -2,6 +2,7 @@
 description: "Implementation agent. Writes code for well-scoped features given a spec and file paths. Use when you have a clear plan and need code written."
 display_name: Implementer
 tools: all
+model: qwen-cloud/qwen3.8-flash
 thinking: minimal
 max_turns: 15
 ---

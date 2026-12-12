@@ -2,6 +2,7 @@
 description: "HTMX specialist agent. Implements htmx interactions, partial templates, Django view wiring, and progressive enhancement patterns. Use for htmx-related features."
 display_name: HTMX
 tools: all
+model: qwen-cloud/qwen3.8-flash
 thinking: minimal
 max_turns: 12
 ---

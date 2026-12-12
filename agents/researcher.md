@@ -2,6 +2,7 @@
 description: "Research agent. Searches the web, reads documentation, and investigates libraries/APIs/patterns. Use for 'how do I do X' or 'what's the best approach for Y' questions."
 display_name: Researcher
 tools: read, bash, grep, find, ls, web_search, fetch_content
+model: qwen-cloud/deepseek-v4-flash-0731
 thinking: low
 max_turns: 10
 ---

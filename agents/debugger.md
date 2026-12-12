@@ -2,6 +2,7 @@
 description: "Debugging agent. Investigates errors, tracebacks, and unexpected behavior. Uses reasoning to trace root causes and propose fixes. Use when something is broken."
 display_name: Debugger
 tools: read, bash, grep, find, ls
+model: qwen-cloud/qwen4-max
 thinking: medium
 max_turns: 12
 ---

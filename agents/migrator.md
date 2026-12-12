@@ -2,6 +2,7 @@
 description: "Django migration agent. Creates, reviews, and troubleshoots Django migrations. Use for model changes, data migrations, or migration conflicts."
 display_name: Migrator
 tools: all
+model: qwen-cloud/deepseek-v4-flash-0731
 thinking: medium
 max_turns: 10
 ---

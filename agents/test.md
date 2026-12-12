@@ -2,6 +2,7 @@
 description: "Test runner agent. Runs the test suite (pytest/django test), parses output, reports failures with context, and suggests fixes. Use for running tests after changes or investigating flaky tests."
 display_name: Test
 tools: read, bash, grep, find, ls
+model: qwen-cloud/deepseek-v4-pro-0813
 thinking: minimal
 max_turns: 10
 ---

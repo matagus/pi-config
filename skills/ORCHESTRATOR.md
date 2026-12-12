@@ -26,6 +26,18 @@ Trigger: "orchestrate this work", "deploy a plan", "coordinate multi-step work",
 | **General exploration** (open-ended, unclear scope) | `general-purpose` | Broad searches, multi-step tasks |
 | **Code cleanup** (extract functions, add types) | `refactor` | Improve structure without behavior change |
 
+### Model Selection
+
+| Task | Recommended Model |
+|------|------------------|
+| Strategic planning | `qwen-cloud/qwen4-max` (Plan agent) |
+| Debugging | `qwen-cloud/qwen4-max` (Debugger agent) |
+| Code review | `qwen-cloud/qwen4-max` (Reviewer agent) |
+| Implementation | `qwen-cloud/qwen3.8-flash` (Implementer/HTMX), `qwen-cloud/deepseek-v4-pro-0813` (Refactor) |
+| Testing | `qwen-cloud/deepseek-v4-pro-0813` (Test), `qwen-cloud/qwen3.8-flash` (Linter) |
+| Documentation | `qwen-cloud/deepseek-v4-flash-0731` (Documenter/Migrator) |
+| General research | `qwen-cloud/deepseek-v4-flash-0731` (Researcher) |
+| General purpose / multi-step | `qwen-cloud/deepseek-v4-pro-0813` (general-purpose agent) |
 
 ## Agent Selection Guide: When to Use Each Type
 
