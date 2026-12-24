@@ -70,3 +70,7 @@ documented. So /usage v1 accumulates locally from pi's per-message usage events,
 keeps per-model daily totals in a gitignored JSON file, and shows a footer widget.
 No live plan-budget display. The raw v0 was my own code; tomiroth's
 opencode-go-usage.ts (Nov 22) inspired the footer-widget version.
+- **optimize-skill — ported.** Adapted analyze-sessions.js to pi's session format
+  (`~/.pi/agent/sessions`) and generalized the skill's paths and tool names to pi.
+  The work-specific shared dev-conventions file it used to point to is left out;
+  the skill now makes OS-agnostic safe edits.
