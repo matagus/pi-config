@@ -3,6 +3,8 @@ auth.json
 models.json
 models-store.json
 trust.json
+langfuse.json
+pi-langfuse.json
 *.key
 *.bak*
 sessions/

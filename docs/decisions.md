@@ -74,3 +74,9 @@ opencode-go-usage.ts (Nov 22) inspired the footer-widget version.
   (`~/.pi/agent/sessions`) and generalized the skill's paths and tool names to pi.
   The work-specific shared dev-conventions file it used to point to is left out;
   the skill now makes OS-agnostic safe edits.
+
+## Packages: langfuse kept out
+
+@langfuse/pi-observability-plugin needs API keys and sends session data to an
+external service. I keep it out of the public repo; observability is a personal,
+local choice. I added the other quality-of-life packages I rely on instead.

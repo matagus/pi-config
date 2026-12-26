@@ -22,7 +22,17 @@
     "npm:pi-bookmark",
     "npm:pi-loop-police",
     "npm:cc-safety-net",
-    "npm:@jyooi/pi-ask-user-question"
+    "npm:@jyooi/pi-ask-user-question",
+    "npm:pi-context-view",
+    "npm:pi-inspector",
+    "npm:@vanillagreen/pi-prompt-stash",
+    "npm:@penumbral-labs/pi-copy-code",
+    "git:github.com/ayagmar/pi-promptsmith",
+    "npm:@juicesharp/rpiv-advisor",
+    "npm:pi-caffeinated",
+    "npm:pi-wtf",
+    "npm:pi-treex",
+    "npm:@kevinweber/pi-copy-prompt"
   ],
   "compaction": {
     "enabled": true
