@@ -80,3 +80,10 @@ opencode-go-usage.ts (Nov 22) inspired the footer-widget version.
 @langfuse/pi-observability-plugin needs API keys and sends session data to an
 external service. I keep it out of the public repo; observability is a personal,
 local choice. I added the other quality-of-life packages I rely on instead.
+
+## Package audit: every package should earn its place
+
+Following the DeepakNess lesson, I audited the packages and removed three
+novelties I was not really using: pi-caffeinated, pi-wtf and pi-treex. I kept
+pi-scroll, pi-inspector and rpiv-advisor, which I do use. A smaller setup is
+easier to trust and restore.

@@ -29,9 +29,6 @@
     "npm:@penumbral-labs/pi-copy-code",
     "git:github.com/ayagmar/pi-promptsmith",
     "npm:@juicesharp/rpiv-advisor",
-    "npm:pi-caffeinated",
-    "npm:pi-wtf",
-    "npm:pi-treex",
     "npm:@kevinweber/pi-copy-prompt"
   ],
   "compaction": {
