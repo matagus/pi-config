@@ -14,27 +14,36 @@ How to install or restore this configuration.
 2. Copy the tracked files into `~/.pi/agent/`, keeping their layout:
 
    ```sh
-   cp settings.json zentui.json ~/.pi/agent/        # when present
-   cp -r extensions skills prompts agents ~/.pi/agent/
+   cp settings.json zentui.json AGENTS.md ~/.pi/agent/
+   cp -r extensions skills prompts agents scripts ~/.pi/agent/
    ```
 
-   Only copy what exists in this repo at the point you checked out.
+   Copy what exists in this repo at the point you checked out.
 
-3. Define your own `models.json` (providers and models are personal and are
-   never committed here). Log in with `/login` so `auth.json` is created
-   locally — it is gitignored and must never be committed.
+3. Define your own `models.json` — providers and models are personal and are
+   never committed here. `/login` creates `auth.json` locally; it is gitignored
+   and must never be committed.
 
 4. Start pi. It auto-installs every package listed under `packages` in
    `settings.json` (npm and git packages alike).
 
+## Layout
+
+Files mirror their location under `~/.pi/agent/`, so adopting them is a copy:
+`extensions/`, `skills/`, `prompts/`, `agents/`, plus `settings.json`,
+`AGENTS.md` and `zentui.json` at the root, and a few plain helpers in `scripts/`.
+
 ## What is deliberately not here
 
-`auth.json`, `models.json`, sessions, memory, caches and any `*.bak*` files are
-excluded. They hold secrets or machine-local state. See `docs/decisions.md`.
+`auth.json`, `models.json`, sessions, memory, caches, crashes, `*.bak*` files,
+generated state, keys, and absolute home paths. They hold secrets or
+machine-local state. See `docs/decisions.md`.
 
-## Packages at this point
+## Package notes
 
-- `context-mode` — keeps large tool output out of the context window.
-- `pi-web-access` — web search and page fetching.
-- `pi-session-manager` — session browsing and management.
-- `pi-scroll` — scrollback navigation.
+- git packages (`pi-zentui`, `pi-auto-session-titles`, `pi-promptsmith`) install
+  from GitHub.
+- Some extensions carry their own dependencies (e.g. `bash-guard` uses
+  `shell-quote`); pi installs them.
+- I audit packages regularly and remove what I don't use — see the audit entry in
+  `docs/decisions.md`.

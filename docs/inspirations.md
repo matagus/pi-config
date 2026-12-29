@@ -82,3 +82,9 @@ Code I copied or adapted, with the author named.
   (`dot-pi/agent/extensions/opencode-go-usage.ts`), author tomiroth, which shows
   subscription usage inside pi. My version is provider-agnostic and accumulates
   locally from pi's usage events.
+
+## The pattern I settled on
+
+Study a few real setups, take what fits, and credit it. Build small custom tools
+where the ecosystem doesn't fit. Keep secrets and machine-local state out. Audit
+packages so each one earns its place.
