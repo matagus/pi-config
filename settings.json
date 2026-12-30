@@ -33,7 +33,7 @@
   "theme": "dark",
   "tuiMode": "regular",
   "hideThinkingBlock": false,
-  "defaultThinkingLevel": "off",
+  "defaultThinkingLevel": "low",
   "autoSessionTitles": {
     "enabled": true,
     "model": "qwen4-max",
