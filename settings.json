@@ -17,7 +17,8 @@
     "npm:pi-loop-police",
     "npm:cc-safety-net",
     "npm:@jyooi/pi-ask-user-question",
-    "npm:@juicesharp/rpiv-advisor"
+    "npm:@juicesharp/rpiv-advisor",
+    "npm:@langfuse/pi-observability-plugin"
   ],
   "compaction": {
     "enabled": true
@@ -34,11 +35,58 @@
   "hideThinkingBlock": false,
   "defaultThinkingLevel": "off",
   "autoSessionTitles": {
-    "enabled": true
+    "enabled": true,
+    "model": "qwen4-max",
+    "provider": "qwen-cloud",
+    "thinkingLevel": "off"
   },
   "terminal": {
     "showTerminalProgress": true
   },
   "treeFilterMode": "all",
-  "fullscreenExitOutput": "resume-hint"
+  "fullscreenExitOutput": "resume-hint",
+  "defaultModel": "qwen4-max",
+  "defaultProvider": "qwen-cloud",
+  "enabledModels": [
+    "llama-local/qwen3.5-4b-local",
+    "llama-local/qwen3.5-9b-local",
+    "qwen-cloud/qwen3.7-plus",
+    "qwen-cloud/deepseek-v4-pro-0813",
+    "qwen-cloud/deepseek-v4-flash-0731",
+    "qwen-cloud/deepseek-v4.1-flash",
+    "qwen-cloud/deepseek-v4.1-flash-1017",
+    "qwen-cloud/qwen4-max",
+    "qwen-cloud/qwen3.8-max",
+    "qwen-cloud/qwen3.8-flash",
+    "qwen-cloud/qwen3.7-max",
+    "qwen-cloud/deepseek-v4-pro",
+    "qwen-cloud/glm-5.2",
+    "qwen-cloud/glm-5.4"
+  ],
+  "modelThinkingLevels": {
+    "qwen-cloud/qwen3.8-flash": "off"
+  },
+  "thinkingBudgets": {
+    "high": 65536,
+    "low": 4096,
+    "medium": 16384,
+    "minimal": 1024
+  },
+  "warnings": {
+    "anthropicExtraUsage": true
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@narumitw/pi-lsp\",\"scope\":\"user\"}": "0.49.15",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
+    "{\"source\":\"npm:pi-herdr-status\",\"scope\":\"user\"}": "0.2.1",
+    "{\"source\":\"npm:pi-herdr-agents\",\"scope\":\"user\"}": "3.7.2",
+    "{\"source\":\"npm:pi-prompt-template-model\",\"scope\":\"user\"}": "0.12.3",
+    "{\"source\":\"npm:@heyhuynhgiabuu/pi-pretty\",\"scope\":\"user\"}": "0.10.5",
+    "{\"source\":\"npm:pi-pr-review\",\"scope\":\"user\"}": "1.22.2",
+    "{\"source\":\"npm:pi-bookmark\",\"scope\":\"user\"}": "0.1.5",
+    "{\"source\":\"npm:pi-wtf\",\"scope\":\"user\"}": "0.4.0",
+    "{\"source\":\"npm:pi-treex\",\"scope\":\"user\"}": "0.6.0",
+    "{\"source\":\"git:github.com/edxeth/pi-auto-session-titles\",\"scope\":\"user\"}": "1.2.0"
+  },
+  "lastChangelogVersion": "1.12.0"
 }

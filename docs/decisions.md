@@ -75,11 +75,11 @@ opencode-go-usage.ts (Nov 22) inspired the footer-widget version.
   The work-specific shared dev-conventions file it used to point to is left out;
   the skill now makes OS-agnostic safe edits.
 
-## Packages: langfuse kept out
+## Packages: langfuse added
 
-@langfuse/pi-observability-plugin needs API keys and sends session data to an
-external service. I keep it out of the public repo; observability is a personal,
-local choice. I added the other quality-of-life packages I rely on instead.
+I changed my mind and added @langfuse/pi-observability-plugin for my own
+observability. API keys stay gitignored (`langfuse.json`, `pi-langfuse.json`);
+remove the package if you don't want session data sent to an external service.
 
 ## Package audit: every package should earn its place
 
