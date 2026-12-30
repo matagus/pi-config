@@ -1,10 +1,10 @@
 {
   "components": {
     "editor": {
-      "enabled": true,
-      "style": "opencode",
+      "enabled": false,
+      "style": "accent-rail",
       "colorSource": "theme",
-      "borderColorMode": "static",
+      "borderColorMode": "adaptive",
       "modelLabel": "id",
       "viewportIndicators": true,
       "styles": {
@@ -27,14 +27,22 @@
           "contextThresholds": {
             "warning": 70,
             "error": 90
-          }
+          },
+          "formats": {
+            "bottomLeft": "$session_name$join_sep($git_branch)"
+          },
+          "showCacheHit": false,
+          "separator": "dash"
         },
         "accent-rail": {
           "rail": "▎",
           "asciiRail": "|",
           "transparent": false
         }
-      }
+      },
+      "codexQuota": false,
+      "rail": "▎",
+      "asciiRail": "▎"
     },
     "userMessages": {
       "enabled": true,
@@ -50,11 +58,11 @@
     "workingLine": {
       "enabled": true,
       "turnSummary": true,
-      "spinner": "star-bloom",
-      "spinnerIntervalMs": 100,
+      "spinner": "braille",
+      "spinnerIntervalMs": 160,
       "animateSpinnerColor": false,
       "textIntervalMs": 60,
-      "textAnimation": "classic",
+      "textAnimation": "disabled",
       "colorSource": "theme",
       "messages": {
         "custom": true,
@@ -81,13 +89,16 @@
         "tool": true,
         "elapsed": true,
         "thought": true,
-        "tokens": true
-      }
+        "tokens": true,
+        "tokenRate": true
+      },
+      "turnSummaryFormat": "Turn took $turn_duration$join_sep(thought for $thought_duration)$join_sep(↑$input_tokens ↓$output_tokens)$join_sep$token_rate$join_sep(cache hit $cache_hit)",
+      "placement": "border"
     },
     "selectorBorders": {
       "enabled": true,
       "style": "zentui",
-      "colorSource": "theme"
+      "colorSource": "terminal"
     },
     "footer": {
       "style": "starship",
@@ -99,7 +110,7 @@
           "responsive": true,
           "compactFormat": "$cwd$wrap(in $session_name)$wrap(on $git_branch) $git_status$wrap$context$wrap_sep$tokens",
           "compactMaxLines": 2,
-          "separator": "pipe",
+          "separator": "dot",
           "contextStyle": "text",
           "contextThresholds": {
             "warning": 70,
@@ -121,12 +132,12 @@
             "modelInfo": true,
             "context": true,
             "tokens": true,
-            "cost": true,
+            "cost": false,
             "sessionDuration": false,
             "username": false,
             "time": false,
-            "os": false,
-            "packageVersion": false
+            "os": true,
+            "packageVersion": true
           },
           "gitBranch": {
             "maxLength": "full"
@@ -146,7 +157,44 @@
             "colorModes": {}
           }
         }
-      }
+      },
+      "codexQuota": false
+    },
+    "thinkingSteps": {
+      "enabled": true,
+      "mode": "steps",
+      "icon": "star"
+    },
+    "toolDisplay": {
+      "enabled": false,
+      "style": "blocks",
+      "looks": {},
+      "registerToolOverrides": {
+        "read": true,
+        "write": true,
+        "edit": true,
+        "bash": true,
+        "grep": true,
+        "find": true,
+        "ls": true
+      },
+      "compatibleToolSources": {},
+      "customToolOverrides": {},
+      "bashSyntax": "semantic",
+      "statusIcons": "material",
+      "runningIcon": "icon",
+      "bashCommandPreviewLines": 0,
+      "previewLines": 8,
+      "expandedPreviewMaxLines": 4000,
+      "bashCollapsedLines": 10,
+      "diffViewMode": "auto",
+      "diffIndicatorMode": "bars",
+      "diffSplitMinWidth": 120,
+      "diffCollapsedLines": 24,
+      "diffWordWrap": true
     }
+  },
+  "icons": {
+    "mode": "nerd"
   }
 }
