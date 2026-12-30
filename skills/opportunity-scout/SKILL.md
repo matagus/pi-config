@@ -1,6 +1,6 @@
 ---
 name: opportunity-scout
-description: Market feedback loop for the 2027 Staff-move plan (personal-improvement/). Turns job dumps in opportunities/raw/ into analyzed records with verbatim-quoted requirements, computes fit vs the skill inventory and milestones, and aggregates a demand profile (insights.yaml) that feeds priorities, gap proposals, and the staff-flavor decision. Use when the user says "analyze jobs", /opportunities, "job: ...", "what does the market want?", asks for staff-flavor decision support, or when raw/ has new files during the weekly digest.
+description: 'Market feedback loop for the 2027 Staff-move plan (personal-improvement/). Turns job dumps in opportunities/raw/ into analyzed records with verbatim-quoted requirements, computes fit vs the skill inventory and milestones, and aggregates a demand profile (insights.yaml) that feeds priorities, gap proposals, and the staff-flavor decision. Use when the user says "analyze jobs", /opportunities, "job: ...", "what does the market want?", asks for staff-flavor decision support, or when raw/ has new files during the weekly digest.'
 ---
 
 # opportunity-scout

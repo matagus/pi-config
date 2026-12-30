@@ -44,6 +44,8 @@ machine-local state. See `docs/decisions.md`.
 - git packages (`pi-zentui`, `pi-auto-session-titles`, `pi-promptsmith`) install
   from GitHub.
 - Some extensions carry their own dependencies (e.g. `bash-guard` uses
-  `shell-quote`); pi installs them.
+  `shell-quote`). pi does **not** auto-install deps for local extensions copied
+  into `~/.pi/agent/extensions/` — run `npm install` inside the extension folder
+  once after copying, or the extension fails to load with "Cannot find module".
 - I audit packages regularly and remove what I don't use — see the audit entry in
   `docs/decisions.md`.

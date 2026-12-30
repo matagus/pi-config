@@ -1,6 +1,6 @@
 ---
 name: year-digest
-description: Zero-entry progress assistant for the 2027 roadmap (personal-improvement/). Derives blog posts, notes, repo activity, skills inventory, and declarative milestone evidence automatically; generates the visual board; ranks next-week WIP from scored options. Use when the user asks for a weekly review, monthly or quarterly digest, roadmap progress, "year digest", /year-digest, wants to capture a note ("note: ..."), do the Sunday reading check-in, or confirm suggested milestone closures.
+description: 'Zero-entry progress assistant for the 2027 roadmap (personal-improvement/). Derives blog posts, notes, repo activity, skills inventory, and declarative milestone evidence automatically; generates the visual board; ranks next-week WIP from scored options. Use when the user asks for a weekly review, monthly or quarterly digest, roadmap progress, "year digest", /year-digest, wants to capture a note ("note: ..."), do the Sunday reading check-in, or confirm suggested milestone closures.'
 ---
 
 # year-digest (v3)
