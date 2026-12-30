@@ -87,3 +87,19 @@ Following the DeepakNess lesson, I audited the packages and removed three
 novelties I was not really using: pi-caffeinated, pi-wtf and pi-treex. I kept
 pi-scroll, pi-inspector and rpiv-advisor, which I do use. A smaller setup is
 easier to trust and restore.
+
+## 90-day usage audit: cut twelve unused packages
+I analyzed every session from the last 90 days (430 sessions) and counted actual
+tool calls, slash-command invocations, custom records and state-file freshness.
+Eleven packages showed zero usage and were removed: pi-markdown-preview,
+pi-worktrees, pi-inspector, pi-context-view, pi-session-manager, pi-scroll,
+pi-copy-code, pi-copy-prompt, pi-promptsmith (already disabled), pi-prompt-stash
+and pi-github-pr. The earlier audit kept pi-scroll and pi-inspector on intent;
+the logs showed neither was ever opened. pi-session-finder covers session
+search, herdr-agents has its own worktree tools, and herdr-agent-state.ts already
+reports pane state, so the duplicates went too. visual-explainer went on a
+second pass (2 calls in 90 days; the viz-explain-diff template uses pi-artifacts,
+not it), and the orphaned prompt-stash data under kendex/ was deleted.
+rpiv-advisor was rare but functional, so it stayed. Guards (cc-safety-net,
+bash-guard, loop-police) stay regardless of silence — no detections means they
+are working.

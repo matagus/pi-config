@@ -41,8 +41,7 @@ machine-local state. See `docs/decisions.md`.
 
 ## Package notes
 
-- git packages (`pi-zentui`, `pi-auto-session-titles`, `pi-promptsmith`) install
-  from GitHub.
+- git packages (`pi-zentui`, `pi-auto-session-titles`) install from GitHub.
 - Some extensions carry their own dependencies (e.g. `bash-guard` uses
   `shell-quote`). pi does **not** auto-install deps for local extensions copied
   into `~/.pi/agent/extensions/` — run `npm install` inside the extension folder

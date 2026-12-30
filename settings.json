@@ -2,12 +2,8 @@
   "packages": [
     "npm:context-mode",
     "npm:pi-web-access",
-    "npm:pi-session-manager",
-    "npm:pi-scroll",
     "npm:pi-prompt-template-model",
-    "npm:@narumitw/pi-github-pr",
     "npm:pi-pr-review",
-    "npm:pi-worktrees",
     "npm:pi-herdr-agents",
     "npm:pi-herdr-status",
     "npm:@thunstack/pi-task-list",
@@ -16,20 +12,12 @@
     "npm:@narumitw/pi-lsp",
     "git:github.com/lmilojevicc/pi-zentui",
     "npm:@heyhuynhgiabuu/pi-pretty",
-    "npm:visual-explainer",
     "npm:@jakeryderv/pi-artifacts",
-    "npm:pi-markdown-preview",
     "npm:pi-bookmark",
     "npm:pi-loop-police",
     "npm:cc-safety-net",
     "npm:@jyooi/pi-ask-user-question",
-    "npm:pi-context-view",
-    "npm:pi-inspector",
-    "npm:@vanillagreen/pi-prompt-stash",
-    "npm:@penumbral-labs/pi-copy-code",
-    "git:github.com/ayagmar/pi-promptsmith",
-    "npm:@juicesharp/rpiv-advisor",
-    "npm:@kevinweber/pi-copy-prompt"
+    "npm:@juicesharp/rpiv-advisor"
   ],
   "compaction": {
     "enabled": true
