@@ -22,11 +22,11 @@ current directory is not that repo, stop and ask for its path — never edit an 
 
 Before touching anything:
 
-- `grep -n '^### ' README.md` → the authoritative, current section list and order.
-- Read the full body of each section you plan to write to, by line range
-  (`sed -n 'START,ENDp' README.md` from the grep line numbers). Never read the whole
-  README — it is ~20k chars and a full read can be blocked by the size limit.
-- Read the Table of Contents block near the top.
+- `python3 ~/.pi/agent/scripts/add_posts.py sections` → the authoritative section map:
+  heading lines, body ranges, entry counts, legacy-order flags, and the TOC range.
+- Read the body of each section you plan to write to, by line range
+  (`sed -n 'START,ENDp' README.md` from the map), plus the TOC block. Never read the whole
+  README — it is ~24k chars and a full read can be blocked by the size limit.
 
 Never rely on a remembered or hardcoded section list; the file evolves.
 
@@ -50,14 +50,13 @@ When pulling the title or byline out of a fetched page with `get_search_content`
 
 ## 3. De-duplicate
 
-For each URL, grep the README for the URL and its normalised variants before adding:
+- `python3 ~/.pi/agent/scripts/add_posts.py dupes <url> [url...]` checks every URL against
+  the whole README, normalising scheme, `www.`, trailing slash and query params. It prints
+  `DUP` (with the matching line) or `NEW` per URL.
+- Also grep the article **title**, in case it is already listed under a different URL:
+  `grep -in '<title fragment>' README.md`.
 
-- with and without trailing slash
-- `http://` vs `https://`, `www.` vs bare host
-- stripped of `?utm_*` and other query params
-- also grep for the article title, in case it is already listed under a different URL
-
-If it is already present, skip it and say so.
+If a URL or title is already present, skip it and say so.
 
 ## 4. Choose the section
 
@@ -83,59 +82,60 @@ Rules:
 
 ## 5. Insert the entry
 
-Exact line format — one leading space, hyphen, space, markdown link, optional byline:
+Pick the position yourself: read the section and choose the line where the entry belongs
+**alphabetically by title**, case-insensitive, ignoring a leading `A`/`An`/`The`. Leave legacy
+unsorted entries alone. Then insert byte-exactly with the script — never hand-edit entry lines
+or rewrite a whole block:
 
 ```
- - [<exact article title>](<url>) by <Author Name>
+python3 ~/.pi/agent/scripts/add_posts.py insert \
+  --section '<Section>' --title '<exact title>' --url '<url>' [--author '<Author>'] \
+  --before-line <N>        # or --after-line <N>
 ```
 
-Byline rules:
+The script builds the canonical line ` - [<title>](<url>) by <Author>` (one leading space),
+refuses Sources / unknown sections / duplicate URLs, preserves every other byte (curly quotes,
+dashes, diacritics, series markers), and prints the inserted line plus its neighbors. Omit the
+position only to let it compute the alphabetical slot — then check the printed neighbors and
+any SORT-WARN.
 
-- Single author → `by Jane Doe`
-- Two authors → `by Jane Doe & John Smith` (literal ` & `, as in existing entries)
-- Three or more → `by A, B & C`
-- No individually credited author (e.g. a company or newsletter post) → **omit ` by …` entirely**.
+Byline rules (pass the finished string to `--author`):
+
+- Single author → `Jane Doe`
+- Two authors → `Jane Doe & John Smith` (literal ` & `, as in existing entries)
+- Three or more → `A, B & C`
+- No individually credited author (e.g. a company or newsletter post) → **omit `--author`**.
   Never substitute the publisher name.
 - Preserve non-ASCII names and diacritics exactly (`Anže Pečar`, `Henryk Plötz`, `J.V. Zammit`).
 
-Placement:
-
-- Insert **alphabetically by title**, case-insensitive, ignoring a leading `A`/`An`/`The` for
-  sorting. A few legacy entries sit unsorted at the end of some sections — leave them alone and
-  insert yours in the correct sorted position.
-- Multi-part series use superscript part markers directly after the title, matching siblings:
-  `Database generated columns⁽²⁾: …`. If you add a part to an existing series, match its markers.
-
-Formatting hygiene:
-
-- Blank line before each `### Heading`, blank line after it, blank line between sections.
-- No trailing whitespace. File ends with a single newline.
-- **Preserve typography byte-for-byte.** Curly apostrophes and quotes (`’`, `“`, `”`), en/em
-  dashes and existing Unicode must survive untouched. Do not "normalise" them.
+Multi-part series keep their superscript markers in the title (`Database generated columns⁽²⁾: …`);
+match the siblings. Blank-line spacing, trailing whitespace and the single final newline are
+enforced by `check` in step 6 — do not "normalise" existing typography.
 
 ## 6. Keep the diff minimal — verify before committing
 
-Run `git diff` and confirm **every changed line is one you intended**. The diff must consist only
-of added entry lines (plus TOC lines if you added a section). If any pre-existing line shows as
-modified, you broke its formatting or typography — restore it and re-apply your addition
-surgically (a byte-level `python3` replace is safer than a whole-block rewrite when Unicode is
-involved).
-
-For each new entry, re-check its alphabetical position against its neighbors (ignoring
-legacy unsorted entries at the end of a section). Fix a wrong position before committing —
-not in a follow-up commit.
-
-Then run the repo's hooks if available:
+Run the repo's hooks if available:
 
 ```
 pre-commit run --files README.md
 ```
 
 Hooks in this repo: `end-of-file-fixer`, `trailing-whitespace`
-(`--markdown-linebreak-ext=md`), and `codespell --write-changes`. Note that codespell rewrites
-words in place — re-read `git diff` afterwards and reject any change it made to an article title,
-author name or URL. Commit titles in this repo contain real typos from the past; do not "fix"
-existing entries.
+(`--markdown-linebreak-ext=md`), and `codespell --write-changes`. codespell rewrites words in
+place — re-read `git diff` afterwards and reject any change it made to an article title, author
+name or URL. Existing entries contain real typos from the past; do not "fix" them.
+
+Then verify the diff is pure additions:
+
+```
+python3 ~/.pi/agent/scripts/add_posts.py check
+```
+
+`check` FAILs if any pre-existing line was removed or modified, if an added line is not an
+entry/TOC/heading, if trailing whitespace was introduced, or if the file does not end with a
+single newline. It warns (does not fail) on out-of-order added entries — read the warnings and
+fix the position with a fresh `insert` if needed. Fix everything before committing, not in a
+follow-up commit.
 
 ## 7. Commit
 
@@ -156,10 +156,16 @@ no trailing period, no scope prefix, no Conventional Commits.
 **Do not push.** Commit locally and let the user push. Never amend or rebase a commit that is
 already on `origin` — add a follow-up commit instead.
 
-After committing, verify **once**: `git show --stat HEAD` and `git status --short`. If the
-commit is there and the tree is clean, report and stop. Do not re-run `git diff`,
-`pre-commit` or any other check after the commit. If a tool call is blocked as a repeating
-loop, do not retry it or a near-variant — stop and report.
+After committing, verify **once**:
+
+```
+python3 ~/.pi/agent/scripts/add_posts.py verify
+```
+
+It prints `git show --stat HEAD` and `git status`, and FAILs if README has uncommitted changes
+or HEAD skips README. If it PASSes, report and stop. Do not re-run `git diff`, `pre-commit`,
+`check` or `verify` after the commit. If a tool call is blocked as a repeating loop, do not
+retry it or a near-variant — stop and report.
 
 ## 8. Report back
 
