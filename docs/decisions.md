@@ -6,11 +6,10 @@ building this repo. Newest entries at the bottom.
 ## What stays out (always)
 
 - **Secrets:** `auth.json`, API keys, tokens, `*.key`. Never committed.
-- **Personal model setup:** `models.json`, `models-store.json`, and the
-  machine/model keys in `settings.json` (`defaultProvider`, `defaultModel`,
-  `enabledModels`, thinking budgets, changelog versions, etc.). Everyone's
-  models and providers are different; `docs/setup.md` explains how to define
-  your own.
+- **Personal model state:** `models-store.json`, and the machine/model keys
+  in `settings.json` (`defaultProvider`, `defaultModel`, `enabledModels`,
+  thinking budgets, changelog versions, etc.). Everyone's models and providers
+  are different; edit the tracked `models.json` to match yours.
 - **Sessions, memory, caches, crashes, tmp:** machine-local state, large and
   private.
 - **Backups (`*.bak*`) and generated state:** package state dirs, generated
@@ -103,3 +102,12 @@ not it), and the orphaned prompt-stash data under kendex/ was deleted.
 rpiv-advisor was rare but functional, so it stayed. Guards (cc-safety-net,
 bash-guard, loop-police) stay regardless of silence — no detections means they
 are working.
+
+## models.json is now tracked
+
+I moved the Qwen Cloud API key out of `models.json` into `auth.json` via
+`/login`. The file now holds only provider/model definitions and dummy keys
+for local servers (`local`, `ollama`), so it is safe to commit. Most public pi
+config repos do the same. `auth.json` stays gitignored and must never be
+committed. When adding a provider with a real key, use `/login` or a `$ENV`
+reference in `models.json` — never an inline key.

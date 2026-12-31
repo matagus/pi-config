@@ -14,15 +14,17 @@ How to install or restore this configuration.
 2. Copy the tracked files into `~/.pi/agent/`, keeping their layout:
 
    ```sh
-   cp settings.json zentui.json AGENTS.md ~/.pi/agent/
+   cp settings.json zentui.json AGENTS.md models.json ~/.pi/agent/
    cp -r extensions skills prompts agents scripts ~/.pi/agent/
    ```
 
    Copy what exists in this repo at the point you checked out.
 
-3. Define your own `models.json` — providers and models are personal and are
-   never committed here. `/login` creates `auth.json` locally; it is gitignored
-   and must never be committed.
+3. Log in to your providers with `/login`. Credentials are stored in
+   `auth.json` locally; it is gitignored and must never be committed.
+   `models.json` is tracked and holds no real keys — edit it to match your
+   providers. Keep real keys in `auth.json` (via `/login`) or use `$ENV`
+   references in `models.json`, never inline keys.
 
 4. Start pi. It auto-installs every package listed under `packages` in
    `settings.json` (npm and git packages alike).
@@ -31,11 +33,12 @@ How to install or restore this configuration.
 
 Files mirror their location under `~/.pi/agent/`, so adopting them is a copy:
 `extensions/`, `skills/`, `prompts/`, `agents/`, plus `settings.json`,
-`AGENTS.md` and `zentui.json` at the root, and a few plain helpers in `scripts/`.
+`AGENTS.md`, `zentui.json` and `models.json` at the root, and a few plain
+helpers in `scripts/`.
 
 ## What is deliberately not here
 
-`auth.json`, `models.json`, sessions, memory, caches, crashes, `*.bak*` files,
+`auth.json`, sessions, memory, caches, crashes, `*.bak*` files,
 generated state, keys, and absolute home paths. They hold secrets or
 machine-local state. See `docs/decisions.md`.
 
