@@ -403,9 +403,9 @@ const HEADLESS_BLOCKED: Array<{ pattern: RegExp; reason: string }> = [
 ];
 
 // Subset of HEADLESS_BLOCKED used as the hard-block floor when bash-guard is
-// disabled in an interactive (main) session. The user explicitly opts into
-// autonomy here, so routine git operations (commit/pull/push) are allowed
-// through; only truly catastrophic / non-recoverable patterns remain blocked.
+// disabled in the main session (the default). Autonomy is the default here, so
+// routine git operations (commit/pull/push) are allowed through; only truly
+// catastrophic / non-recoverable patterns remain blocked.
 const MAIN_DISABLED_BLOCKED: Array<{ pattern: RegExp; reason: string }> = HEADLESS_BLOCKED.filter(
 	({ pattern }) => {
 		const src = pattern.source;
@@ -453,36 +453,40 @@ export default function (pi: ExtensionAPI) {
 		return;
 	}
 
-	// Main session mode: interactive prompting.
+	// Main session mode: autonomous by default; interactive prompting is opt-in.
 	pi.registerFlag("bash-guard-auto-allow", {
 		description: "If set, bash-guard will not block when no UI is available (non-interactive modes).",
 		type: "boolean",
 		default: false,
 	});
 
-	pi.registerFlag("bash-guard-disabled", {
-		description: "Start the session with bash-guard disabled (autonomous mode; hard-block floor still applies).",
+	pi.registerFlag("bash-guard-enabled", {
+		description: "Start the session with bash-guard enabled (interactive prompting; default is autonomous with a hard-block floor).",
 		type: "boolean",
 		default: false,
 	});
 
-	// Session-local toggle. Intentionally not persisted across reloads or restarts.
-	let disabled = false;
+	// Session-local toggle. Defaults to disabled (autonomous). Intentionally not
+	// persisted across reloads or restarts.
+	let disabled = true;
 
 	pi.on("session_start", async (event, ctx) => {
-		if (event.reason === "startup" && pi.getFlag("--bash-guard-disabled") === true) {
-			disabled = true;
-			const { theme } = ctx.ui;
-			const badge = theme.bg(
-				"toolErrorBg",
-				theme.bold(theme.fg("error", " ⚠ BG OFF ")),
-			);
-			ctx.ui.setStatus(BASH_GUARD_STATUS_KEY, badge);
+		if (event.reason !== "startup") return;
+		if (pi.getFlag("--bash-guard-enabled") === true) {
+			disabled = false;
+			return;
 		}
+		// Autonomous is the default; keep the warning badge visible.
+		const { theme } = ctx.ui;
+		const badge = theme.bg(
+			"toolErrorBg",
+			theme.bold(theme.fg("error", " ⚠ BG OFF ")),
+		);
+		ctx.ui.setStatus(BASH_GUARD_STATUS_KEY, badge);
 	});
 
 	pi.registerCommand("bash-guard", {
-		description: "Toggle bash-guard between interactive (default) and disabled (autonomous) for this session.",
+		description: "Toggle bash-guard between autonomous (default) and interactive prompting for this session.",
 		handler: async (_args, ctx) => {
 			disabled = !disabled;
 			if (disabled) {
