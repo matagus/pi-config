@@ -72,13 +72,16 @@ Look for these, in three groups.
 
 **Automation**
 - A sequence of commands repeated in every run: a script.
+- Code the model improvised (a hand-written heredoc, an ad-hoc regex) or a fixup commit redoing its own work: missing tooling, not just an instruction gap.
 - Setup rebuilt each run (environments, containers, auth): do it once and keep it.
 - A tool error that repeats: usually one sentence in the instructions fixes it.
 - Polling loops, retries and workarounds for the same local quirk.
 
+**Cover all three groups.** For each repeated command sequence, record whether a script could do it deterministically — write the answer down even when it is "no, this needs judgment." A finding in Context or Smarter does not excuse skipping Automation.
+
 For each candidate, get the number: in how many runs, how many times, how large. Then check the skill's current files to see that it is still true.
 
-Keep at most 10, ranked by what they save or prevent. Drop anything seen once that cost little. Write them to `<run folder>/findings.md`, one short block each: what was seen (with the numbers), the proposed change, the files it touches, and the options if there is more than one way.
+Keep at most 10, ranked by what they save or prevent. A structural fix that prevents a whole class of failure (a script that exits PASS/FAIL, removing the chance to loop or mis-sort) ranks alongside an acute fix, not below it. Drop anything seen once that cost little. Write them to `<run folder>/findings.md`, one short block each: what was seen (with the numbers), the proposed change, the files it touches, and the options if there is more than one way.
 
 ## Phase 3: Ask, one question per improvement
 
