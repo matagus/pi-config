@@ -25,7 +25,8 @@ No prompts. These commands are hard-blocked outright:
 - System power: `shutdown`, `reboot`, `halt`, `poweroff`
 - Infrastructure teardown: `terraform destroy`, `kubectl delete`, `aws s3 rm --recursive`
 - Destructive git: `git reset --hard`, `git clean -f`, `git reflog expire`, `git gc --prune`
-- Force-push: `git push --force` / `-f` / `--force-with-lease` (plain `git push` still passes)
+- Force-push: `git push --force` / `-f` / `--force-with-lease`, and `+refspec` forms like
+  `git push origin +main` (plain `git push` still passes)
 
 Everything else runs without asking, including routine git (`add`, `commit`, `pull`, `push`).
 
@@ -33,7 +34,7 @@ Everything else runs without asking, including routine git (`add`, `commit`, `pu
 
 - Heuristically detects destructive/questionable commands via shell-aware parsing
 - Prompts for **any** `git ...` command (escalates severity for especially risky ones: `git rm`,
-  `git reset --hard`, `git clean -fdx`, `git push --force`, `git reflog expire`, `git gc --prune`)
+  `git reset --hard`, `git clean -fdx`, `git push --force`, `git push +refspec`, `git reflog expire`, `git gc --prune`)
 - Prompts for disk/volume tooling: `diskutil`, `hdiutil`, `mkfs*`, `newfs_*`, `wipefs`, `parted`,
   `fdisk`, `gdisk/sgdisk`, `cryptsetup`, `pvcreate/vgcreate/lvcreate`, `zpool`, `lsblk`
 - Prompts for: `rm`/`rmdir`/`unlink`, `sudo`, `find -delete`, `dd`, `truncate`, `sed -i`,

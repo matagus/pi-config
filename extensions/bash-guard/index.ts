@@ -112,6 +112,11 @@ function analyzeSegment(seg: Token[]): Risk | null {
 			severity = "high";
 			reasons.push("git push --force (rewrite remote history)");
 		}
+		// A leading + on a refspec forces the push even without --force.
+		if (sub === "push" && subArgs.some((a) => a.startsWith("+"))) {
+			severity = "high";
+			reasons.push("git push +refspec (force-push via leading +)");
+		}
 		if (sub === "reflog" && subArgs.includes("expire")) {
 			severity = "high";
 			reasons.push("git reflog expire (can remove recovery history)");
@@ -399,6 +404,8 @@ const HEADLESS_BLOCKED: Array<{ pattern: RegExp; reason: string }> = [
 	// Separate force-push pattern so it survives the disabled-mode filter below,
 	// which removes the plain-push pattern but must keep force-push blocked.
 	{ pattern: /\bgit\s+push\b[^#\n]*\s(?:-f\b|--force\b)/, reason: "git push --force (rewrite remote history)" },
+	// A leading + on a refspec forces the push even without --force.
+	{ pattern: /\bgit\s+push\b[^#\n]*\s["']?\+\S+/, reason: "git push +refspec (force-push via leading +)" },
 	{ pattern: /\bgit\s+reset\b[^#\n]*--hard\b/, reason: "discard all uncommitted changes (git reset --hard)" },
 	{ pattern: /\bgit\s+clean\b[^#\n]*-[a-zA-Z]*f/, reason: "delete untracked files (git clean -f)" },
 	{ pattern: /\bgit\s+reflog\s+expire\b/, reason: "expire reflog (removes recovery history)" },
