@@ -1,9 +1,9 @@
 # Inspirations
 
-Setups I studied and what I took from each. I copy or adapt code with the
-author named here and in the commit message. This list grows as I adopt things.
+This is a growing list of Pi setups I learned and got some inspiration from,
+and why not, I stole some stuff too.
 
-## The setups I compared
+## How others config and use Pi
 
 1. **[tomiroth/dotfiles](https://github.com/tomiroth/dotfiles)** — minimalist and
    TUI-heavy. Only a handful of packages; the rest is small custom extensions.
@@ -39,52 +39,8 @@ author named here and in the commit message. This list grows as I adopt things.
 
 ## What I'm taking from all of them
 
-- **Turn on compaction and retry.** Almost every public setup enables both; mine
-  had them off. This commit turns them on.
-- **Write an `AGENTS.md`.** Global working rules, in plain English.
-- **Fewer, well-chosen packages + small custom extensions.** I'll audit what I
-  actually use instead of collecting packages.
-- **Keep secrets and machine-local state out.** No `auth.json`, no `models.json`,
-  no model/provider keys in `settings.json`, no absolute home paths.
-- **Attribute what I copy.** Anything adopted names its author here and in the
-  commit message.
-
-Specific adoptions are credited in the commits that add them and listed below as
-they land.
-
-## Adopted code
-
-Code I copied or adapted, with the author named.
-
-- **bash-guard** — adopted from
-  [logxdx/pi-config](https://github.com/logxdx/pi-config)
-  (`agent/extensions/bash-guard`). Author: logxdx. Confirms dangerous shell
-  commands before they run.
-- **output-guard** — adopted from
-  [logxdx/pi-config](https://github.com/logxdx/pi-config)
-  (`agent/extensions/output-guard`). Author: logxdx. Spills large tool results
-  to a file and keeps only a head/tail preview in context.
-
-- **rewind** — adopted from
-  [logxdx/pi-config](https://github.com/logxdx/pi-config)
-  (`agent/extensions/rewind`). Author: logxdx. Checkpoints before each prompt
-  and restores code/conversation to an earlier point.
-- **commit-staged** — adopted from
-  [tomiroth/dotfiles](https://github.com/tomiroth/dotfiles)
-  (`dot-pi/agent/skills/commit-staged`). Author: tomiroth. Reviews staged changes,
-  drafts the commit message, and waits for explicit approval before committing.
-- **task-breakdown** — adopted from
-  [tomiroth/dotfiles](https://github.com/tomiroth/dotfiles)
-  (`dot-pi/agent/skills/task-breakdown`). Author: tomiroth. Breaks a task into an
-  ephemeral Markdown checklist and works through it one step at a time.
-- **opencode-go-usage.ts (inspiration for /usage)** — my /usage extension was
-  inspired by [tomiroth/dotfiles](https://github.com/tomiroth/dotfiles)
-  (`dot-pi/agent/extensions/opencode-go-usage.ts`), author tomiroth, which shows
-  subscription usage inside pi. My version is provider-agnostic and accumulates
-  locally from pi's usage events.
-
-## The pattern I settled on
-
-Study a few real setups, take what fits, and credit it. Build small custom tools
-where the ecosystem doesn't fit. Keep secrets and machine-local state out. Audit
-packages so each one earns its place.
+- **Turn on compaction and retry.** Almost every public setup enables both.
+- **`AGENTS.md` is still used.** Global working rules, in plain English.
+- **Fewer, well-chosen packages + small custom extensions.** I feel like I'm still exploring Pi's features and
+  capabilities even though I've been using it for more than a year now, so I'll keep trying new extensions.
+  I just need to make the habit to review my setup periodically and remove those no longer needed.
