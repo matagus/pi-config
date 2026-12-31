@@ -23,7 +23,9 @@ current directory is not that repo, stop and ask for its path — never edit an 
 Before touching anything:
 
 - `grep -n '^### ' README.md` → the authoritative, current section list and order.
-- Read the full body of every section you plan to write to.
+- Read the full body of each section you plan to write to, by line range
+  (`sed -n 'START,ENDp' README.md` from the grep line numbers). Never read the whole
+  README — it is ~20k chars and a full read can be blocked by the size limit.
 - Read the Table of Contents block near the top.
 
 Never rely on a remembered or hardcoded section list; the file evolves.
@@ -42,6 +44,9 @@ For every URL:
 
 If a URL is truly dead, or you cannot establish the real title, **skip it and report why** —
 do not guess.
+
+When pulling the title or byline out of a fetched page with `get_search_content`, pass
+`findText` as an array of strings (e.g. `["by"]`), never as a JSON-encoded string.
 
 ## 3. De-duplicate
 
@@ -116,6 +121,10 @@ modified, you broke its formatting or typography — restore it and re-apply you
 surgically (a byte-level `python3` replace is safer than a whole-block rewrite when Unicode is
 involved).
 
+For each new entry, re-check its alphabetical position against its neighbors (ignoring
+legacy unsorted entries at the end of a section). Fix a wrong position before committing —
+not in a follow-up commit.
+
 Then run the repo's hooks if available:
 
 ```
@@ -146,6 +155,11 @@ no trailing period, no scope prefix, no Conventional Commits.
 
 **Do not push.** Commit locally and let the user push. Never amend or rebase a commit that is
 already on `origin` — add a follow-up commit instead.
+
+After committing, verify **once**: `git show --stat HEAD` and `git status --short`. If the
+commit is there and the tree is clean, report and stop. Do not re-run `git diff`,
+`pre-commit` or any other check after the commit. If a tool call is blocked as a repeating
+loop, do not retry it or a near-variant — stop and report.
 
 ## 8. Report back
 
