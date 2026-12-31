@@ -78,31 +78,31 @@ Roughly the life of a change: plan it, commit it, ship it, sync up, tidy up.
 
 | Skill or command | Reach for it when… |
 |---|---|
-| [task-breakdown](skills/task-breakdown/) | a task needs small ordered steps and check-ins before you start (manual use only) |
-| [commit-staged](skills/commit-staged/) | you want a careful commit: review staged changes, draft the message, wait for your OK |
-| `/branch-commit-and-push` | you're shipping current work: branch off main, commit, push, open a PR with [gh](https://cli.github.com/) |
-| `/rebase-onto-main` | your branch fell behind: refresh main and rebase; asks before resolving tricky conflicts |
-| `/sync-main-after-merge` | your PR merged on GitHub: update main, delete the local branch |
-| `/clean-worktrees` | merged worktrees piled up (`--dry-run` to preview); wraps [git-clean-worktrees.sh](scripts/git-clean-worktrees.sh) |
+| [/skill:task-breakdown](skills/task-breakdown/) | a task needs small ordered steps and check-ins before you start (manual use only) |
+| [/skill:commit-staged](skills/commit-staged/) | you want a careful commit: review staged changes, draft the message, wait for your OK |
+| [/branch-commit-and-push](prompts/branch-commit-and-push.md) | you're shipping current work: branch off main, commit, push, open a PR with [gh](https://cli.github.com/) |
+| [/rebase-onto-main](prompts/rebase-onto-main.md) | your branch fell behind: refresh main and rebase; asks before resolving tricky conflicts |
+| [/sync-main-after-merge](prompts/sync-main-after-merge.md) | your PR merged on GitHub: update main, delete the local branch |
+| [/clean-worktrees](prompts/clean-worktrees.md) | merged worktrees piled up (`--dry-run` to preview); wraps [git-clean-worktrees.sh](scripts/git-clean-worktrees.sh) |
 
 ### Review & explain
 
 | Skill or command | Reach for it when… |
 |---|---|
-| `/review-changes` | you want local changes reviewed in chat as conventional comments; nothing posted |
-| [pr-review-approve](skills/pr-review-approve/) | you're reviewing someone's PR end to end: findings adversarially verified, a decision drafted, one review posted after your OK |
-| `/review-pr` | you want a careful human-style PR review; comments post in your own words |
-| `/explain-diff` | you want a rich HTML explanation of a change, branch or PR |
-| `/viz-explain-diff` | the same, but visual and concise |
-| `/simplify-code` | working code needs simplifying for clarity, one tested change at a time |
+| [/review-changes](prompts/review-changes.md) | you want local changes reviewed in chat as conventional comments; nothing posted |
+| [/skill:pr-review-approve](skills/pr-review-approve/) | you're reviewing someone's PR end to end: findings adversarially verified, a decision drafted, one review posted after your OK |
+| [/review-pr](prompts/review-pr.md) | you want a careful human-style PR review; comments post in your own words |
+| [/explain-diff](prompts/explain-diff.md) | you want a rich HTML explanation of a change, branch or PR |
+| [/viz-explain-diff](prompts/viz-explain-diff.md) | the same, but visual and concise |
+| [/simplify-code](prompts/simplify-code.md) | working code needs simplifying for clarity, one tested change at a time |
 
 ### Testing & QA
 
 | Skill or command | Reach for it when… |
 |---|---|
-| [integration-tests-for-rust](skills/integration-tests-for-rust/) | a Rust crate needs real integration tests, hardened against flakes and leaked processes |
-| [web-qa](skills/web-qa/) | a website needs auditing: links, images, speed, mobile overflow, rendered UX — with a private HTML report |
-| `/qa-site` | you want that audit now — the slash front-end to [web-qa](skills/web-qa/) |
+| [/skill:integration-tests-for-rust](skills/integration-tests-for-rust/) | a Rust crate needs real integration tests, hardened against flakes and leaked processes |
+| [/skill:web-qa](skills/web-qa/) | a website needs auditing: links, images, speed, mobile overflow, rendered UX — with a private HTML report |
+| [/qa-site](prompts/qa-site.md) | you want that audit now — the slash front-end to [/skill:web-qa](skills/web-qa/) |
 
 ### Learning from real projects
 
@@ -110,8 +110,8 @@ Both render interactive HTML lessons and remember where you left off.
 
 | Skill or command | Reach for it when… |
 |---|---|
-| [learn-rust-from-history](skills/learn-rust-from-history/) | you want to learn [Rust](https://www.rust-lang.org/) by walking a real repo's git history, lesson by lesson |
-| [learn-django-from-prs](skills/learn-django-from-prs/) | you want to learn [Django](https://www.djangoproject.com/) from its Trac tickets and PR reviews, one story per lesson |
+| [/skill:learn-rust-from-history](skills/learn-rust-from-history/) | you want to learn [Rust](https://www.rust-lang.org/) by walking a real repo's git history, lesson by lesson |
+| [/skill:learn-django-from-prs](skills/learn-django-from-prs/) | you want to learn [Django](https://www.djangoproject.com/) from its Trac tickets and PR reviews, one story per lesson |
 
 ### My personal roadmap
 
@@ -120,9 +120,9 @@ They're personal — borrow the idea, not the paths.
 
 | Skill or command | Reach for it when… |
 |---|---|
-| [year-digest](skills/year-digest/) | weekly or monthly review: derives progress from repos and notes, builds the visual board |
-| [next-advisor](skills/next-advisor/) | "what should I do next?" — scored options, one concrete first step |
-| [opportunity-scout](skills/opportunity-scout/) | job dumps go in, a demand profile comes out: what the market wants vs my skills |
+| [/skill:year-digest](skills/year-digest/) | weekly or monthly review: derives progress from repos and notes, builds the visual board |
+| [/skill:next-advisor](skills/next-advisor/) | "what should I do next?" — scored options, one concrete first step |
+| [/skill:opportunity-scout](skills/opportunity-scout/) | job dumps go in, a demand profile comes out: what the market wants vs my skills |
 
 ### Housekeeping & one-offs
 
@@ -130,10 +130,10 @@ Keeping pi and my side projects tidy.
 
 | Skill or command | Reach for it when… |
 |---|---|
-| [session-digest](skills/session-digest/) | you're catching up after time away: what was I working on, per project, with resume commands |
-| [optimize-skill](skills/optimize-skill/) | a skill keeps misbehaving: tune it from the evidence of its own past runs |
-| `/create-prompt` | you want a new slash command: scaffolds a prompt template, global or per-project |
-| `/awesome-django:add-posts` | you're curating awesome-django-articles: adds article links with mandatory link checks |
+| [/skill:session-digest](skills/session-digest/) | you're catching up after time away: what was I working on, per project, with resume commands |
+| [/skill:optimize-skill](skills/optimize-skill/) | a skill keeps misbehaving: tune it from the evidence of its own past runs |
+| [/create-prompt](prompts/create-prompt.md) | you want a new slash command: scaffolds a prompt template, global or per-project |
+| [/awesome-django:add-posts](prompts/awesome-django:add-posts.md) | you're curating awesome-django-articles: adds article links with mandatory link checks |
 
 ## Packages
 
