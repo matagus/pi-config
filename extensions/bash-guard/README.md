@@ -25,6 +25,7 @@ No prompts. These commands are hard-blocked outright:
 - System power: `shutdown`, `reboot`, `halt`, `poweroff`
 - Infrastructure teardown: `terraform destroy`, `kubectl delete`, `aws s3 rm --recursive`
 - Destructive git: `git reset --hard`, `git clean -f`, `git reflog expire`, `git gc --prune`
+- Force-push: `git push --force` / `-f` / `--force-with-lease` (plain `git push` still passes)
 
 Everything else runs without asking, including routine git (`add`, `commit`, `pull`, `push`).
 
