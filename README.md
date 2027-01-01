@@ -44,7 +44,7 @@ footer widget. Full runbook: [docs/setup.md](docs/setup.md).
 | [skills/](skills/) | workflows pi loads when the task matches |
 | [prompts/](prompts/) | slash-command templates |
 | [agents/](agents/) | subagent specs, model-tiered |
-| [scripts/](scripts/) | plain helpers: `git-clean-worktrees.sh`, `add_posts.py` |
+| [scripts/](scripts/) | plain helpers: `add_posts.py` |
 | [docs/](docs/) | setup, inspirations, decisions |
 
 ## Extensions
@@ -83,7 +83,6 @@ Roughly the life of a change: plan it, commit it, ship it, sync up, tidy up.
 | [/branch-commit-and-push](prompts/branch-commit-and-push.md) | you're shipping current work: branch off main, commit, push, open a PR with [gh](https://cli.github.com/) |
 | [/rebase-onto-main](prompts/rebase-onto-main.md) | your branch fell behind: refresh main and rebase; asks before resolving tricky conflicts |
 | [/sync-main-after-merge](prompts/sync-main-after-merge.md) | your PR merged on GitHub: update main, delete the local branch |
-| [/clean-worktrees](prompts/clean-worktrees.md) | merged worktrees piled up (`--dry-run` to preview); wraps [git-clean-worktrees.sh](scripts/git-clean-worktrees.sh) |
 
 ### Review & explain
 
@@ -147,17 +146,12 @@ Nineteen packages, audited every ~90 days — each one earns its place or gets c
 | [@juicesharp/rpiv-advisor](https://www.npmjs.com/package/@juicesharp/rpiv-advisor) | a second opinion from a stronger model before the agent acts |
 | [@jyooi/pi-ask-user-question](https://www.npmjs.com/package/@jyooi/pi-ask-user-question) | structured questions with selectable options |
 | [pi-web-access](https://www.npmjs.com/package/pi-web-access) | web search, URL fetching, GitHub cloning, PDF and video tools |
-| [pi-pr-review](https://www.npmjs.com/package/pi-pr-review) | parallel tiered PR review with gated publishing |
 | [@narumitw/pi-lsp](https://www.npmjs.com/package/@narumitw/pi-lsp) | language-server diagnostics and fixes |
 | [@thunstack/pi-task-list](https://www.npmjs.com/package/@thunstack/pi-task-list) | Claude Code-style task checklist |
-| [pi-prompt-template-model](https://www.npmjs.com/package/pi-prompt-template-model) | prompt templates with model selection and deterministic pre-steps |
 | [pi-herdr-agents](https://www.npmjs.com/package/pi-herdr-agents) | async subagents, optionally in isolated git worktrees |
 | [pi-herdr-status](https://www.npmjs.com/package/pi-herdr-status) | reports model/status to the Herdr sidebar |
-| [pi-session-finder](https://www.npmjs.com/package/pi-session-finder) | `/find`: full-text search across every past session, then jump to it |
-| [pi-bookmark](https://www.npmjs.com/package/pi-bookmark) | `/pin` and `/bookmarks`: pin sessions, resume from any workspace |
 | [pi-auto-session-titles](https://github.com/edxeth/pi-auto-session-titles) | names sessions automatically |
 | [pi-zentui](https://github.com/lmilojevicc/pi-zentui) | TUI theming and layout (see [zentui.json](zentui.json)) |
-| [@heyhuynhgiabuu/pi-pretty](https://www.npmjs.com/package/@heyhuynhgiabuu/pi-pretty) | highlighted file reads, colored bash output, tree listings |
 | [@jakeryderv/pi-artifacts](https://www.npmjs.com/package/@jakeryderv/pi-artifacts) | portable HTML/markdown artifacts with a viewer |
 | [@langfuse/pi-observability-plugin](https://www.npmjs.com/package/@langfuse/pi-observability-plugin) | traces turns and tool calls to [Langfuse](https://langfuse.com/) |
 

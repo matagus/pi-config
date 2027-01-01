@@ -47,7 +47,7 @@ tooling. It uses pi's subagents, the `review-pr` prompt and `ask_user_question`.
 
 ## Phase 1: Review
 
-Do a high-effort review with the `review-pr` prompt (or `pi-pr-review`), asking it
+Do a high-effort review with the `review-pr` prompt, asking it
 to report back **only severe or high-priority issues/gaps**. Give the user a short
 status line before moving on.
 

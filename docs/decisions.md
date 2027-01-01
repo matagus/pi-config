@@ -111,3 +111,16 @@ for local servers (`local`, `ollama`), so it is safe to commit. Most public pi
 config repos do the same. `auth.json` stays gitignored and must never be
 committed. When adding a provider with a real key, use `/login` or a `$ENV`
 reference in `models.json` — never an inline key.
+
+## Package audit: five more packages removed
+
+A follow-up audit found five installed packages I never use, so they are gone
+to keep this setup as small as possible: pi-prompt-template-model,
+pi-session-finder, pi-bookmark, pi-pr-review and @heyhuynhgiabuu/pi-pretty.
+Their runtime state (`session-finder/`, `pi-bookmark/`, `pi-pretty/`) went with
+them. `/clean-worktrees` and `scripts/git-clean-worktrees.sh` were deleted too:
+the prompt's `deterministic:` script pre-step only worked with
+pi-prompt-template-model, and I did not use it enough to rewrite it as a plain
+prompt. The pr-review-approve skill now points only at the local `review-pr`
+prompt, which never needed pi-pr-review. The local `bookmark.ts` extension is
+unrelated to the removed pi-bookmark package and stays.
