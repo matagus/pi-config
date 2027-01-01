@@ -6,10 +6,12 @@ building this repo. Newest entries at the bottom.
 ## What stays out (always)
 
 - **Secrets:** `auth.json`, API keys, tokens, `*.key`. Never committed.
-- **Personal model state:** `models-store.json`, and the machine/model keys
-  in `settings.json` (`defaultProvider`, `defaultModel`, `enabledModels`,
-  thinking budgets, changelog versions, etc.). Everyone's models and providers
-  are different; edit the tracked `models.json` to match yours.
+- **Personal model state:** `models-store.json` (pi's runtime model cache).
+  `settings.json` **is** tracked and does carry my machine/model keys —
+  `defaultProvider`, `defaultModel`, `enabledModels`, `modelThinkingLevels`,
+  `thinkingBudgets`, `autoSessionTitles`, changelog versions. It holds no
+  credentials. Everyone's models and providers are different: edit those keys
+  and the tracked `models.json` to match yours.
 - **Sessions, memory, caches, crashes, tmp:** machine-local state, large and
   private.
 - **Backups (`*.bak*`) and generated state:** package state dirs, generated
@@ -131,3 +133,17 @@ Same reason as the previous audit: @juicesharp/rpiv-advisor and cc-safety-net
 were installed but not used, so they go to keep this setup as minimal as
 possible. The earlier audit had kept guards regardless of silence; this round
 removes cc-safety-net by explicit choice. bash-guard and pi-loop-police stay.
+
+## Correction: settings.json does track my model keys
+
+The "What stays out" list claimed the machine/model keys in `settings.json` were
+not published. That was wrong, and an agent-docs audit caught it. `~/.pi/agent`
+is a symlink to this repo, so the live settings file *is* the tracked one:
+`defaultProvider`, `defaultModel`, `enabledModels`, `modelThinkingLevels`,
+`thinkingBudgets`, `autoSessionTitles` and the changelog versions are all
+committed. Only `models-store.json` (pi's runtime cache) stays out.
+
+I am correcting the doc rather than stripping the keys: a config repo whose
+settings file omits the model it actually runs on is harder to reuse, and none
+of those values are secret. Credentials still live only in gitignored
+`auth.json` or `$ENV` references. The list above now says what is true.
