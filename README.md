@@ -136,7 +136,7 @@ Keeping pi and my side projects tidy.
 
 ## Packages
 
-Nineteen packages, audited every ~90 days — each one earns its place or gets cut.
+Eighteen packages, audited every ~90 days — each one earns its place or gets cut.
 
 | Package | What it adds |
 |---|---|
@@ -144,7 +144,6 @@ Nineteen packages, audited every ~90 days — each one earns its place or gets c
 | [pi-loop-police](https://www.npmjs.com/package/pi-loop-police) | detects and interrupts tool-call and thinking loops in real time |
 | [@jyooi/pi-ask-user-question](https://www.npmjs.com/package/@jyooi/pi-ask-user-question) | structured questions with selectable options |
 | [pi-web-access](https://www.npmjs.com/package/pi-web-access) | web search, URL fetching, GitHub cloning, PDF and video tools |
-| [@narumitw/pi-lsp](https://www.npmjs.com/package/@narumitw/pi-lsp) | language-server diagnostics and fixes |
 | [@thunstack/pi-task-list](https://www.npmjs.com/package/@thunstack/pi-task-list) | Claude Code-style task checklist |
 | [pi-herdr-agents](https://www.npmjs.com/package/pi-herdr-agents) | async subagents, optionally in isolated git worktrees |
 | [pi-herdr-status](https://www.npmjs.com/package/pi-herdr-status) | reports model/status to the Herdr sidebar |
