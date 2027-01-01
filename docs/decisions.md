@@ -124,3 +124,10 @@ pi-prompt-template-model, and I did not use it enough to rewrite it as a plain
 prompt. The pr-review-approve skill now points only at the local `review-pr`
 prompt, which never needed pi-pr-review. The local `bookmark.ts` extension is
 unrelated to the removed pi-bookmark package and stays.
+
+## Package audit: rpiv-advisor and cc-safety-net removed
+
+Same reason as the previous audit: @juicesharp/rpiv-advisor and cc-safety-net
+were installed but not used, so they go to keep this setup as minimal as
+possible. The earlier audit had kept guards regardless of silence; this round
+removes cc-safety-net by explicit choice. bash-guard and pi-loop-police stay.

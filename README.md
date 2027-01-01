@@ -141,9 +141,7 @@ Nineteen packages, audited every ~90 days — each one earns its place or gets c
 | Package | What it adds |
 |---|---|
 | [context-mode](https://www.npmjs.com/package/context-mode) | sandboxed code execution + search that keep big output out of context |
-| [cc-safety-net](https://www.npmjs.com/package/cc-safety-net) | blocks destructive commands and secret-file access |
 | [pi-loop-police](https://www.npmjs.com/package/pi-loop-police) | detects and interrupts tool-call and thinking loops in real time |
-| [@juicesharp/rpiv-advisor](https://www.npmjs.com/package/@juicesharp/rpiv-advisor) | a second opinion from a stronger model before the agent acts |
 | [@jyooi/pi-ask-user-question](https://www.npmjs.com/package/@jyooi/pi-ask-user-question) | structured questions with selectable options |
 | [pi-web-access](https://www.npmjs.com/package/pi-web-access) | web search, URL fetching, GitHub cloning, PDF and video tools |
 | [@narumitw/pi-lsp](https://www.npmjs.com/package/@narumitw/pi-lsp) | language-server diagnostics and fixes |

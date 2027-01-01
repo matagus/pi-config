@@ -10,9 +10,7 @@
     "git:github.com/lmilojevicc/pi-zentui",
     "npm:@jakeryderv/pi-artifacts",
     "npm:pi-loop-police",
-    "npm:cc-safety-net",
     "npm:@jyooi/pi-ask-user-question",
-    "npm:@juicesharp/rpiv-advisor",
     "npm:@langfuse/pi-observability-plugin"
   ],
   "compaction": {
