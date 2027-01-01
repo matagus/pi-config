@@ -11,6 +11,22 @@
   scripts, CI workflow. Run the fast ones after each change and the full set before
   saying done. Show the real output, not a claim that it passed.
 
+## Git worktrees
+- When starting work that changes files in a git repo, first create a dedicated
+  worktree and branch, and do the work there. Base it on a freshly fetched
+  `origin/main` (or the repo's default branch).
+- Skip this when: the user names a branch or worktree to use, or says to work
+  in place or on main; the task is read-only (questions, inspection, review);
+  the directory is not a git repo; or you are already inside a worktree for
+  this task. Never nest worktrees.
+- Place worktrees outside the repo, at `~/tmp/<repo>-worktrees/<branch>`, with a
+  short task-based branch name (`fix/...`, `feat/...`). Report the worktree path
+  and branch before editing.
+- A fresh worktree has no ignored build state (`node_modules`, venv, caches).
+  Bootstrap what the repo's gates need before running them.
+- Never remove a worktree or delete a branch on your own; leave cleanup to the
+  user. Do not push or merge from a worktree unless asked.
+
 ## When unsure
 - Ask. A short clarifying question beats a wrong assumption. Do not guess at
   requirements, credentials, or anything destructive.
