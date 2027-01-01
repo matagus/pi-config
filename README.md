@@ -59,6 +59,7 @@ Small tools that change how pi behaves day to day.
 | [usage.ts](extensions/usage.ts) | `/usage`: tokens and cost in a footer widget, with per-model daily history (local, gitignored). Provider-agnostic. |
 | [config.ts](extensions/config.ts) | `/config`: tabbed modal for answer length, narration, thinking level and model. Nothing applies until you confirm. |
 | [bookmark.ts](extensions/bookmark.ts) | `/bookmark [label]`: label the last answer so you can find it again in `/tree`. |
+| [copy.ts](extensions/copy.ts) | Ctrl+Alt+Y: copy picker for the draft prompt, the last answer (full or prose-only), code blocks and blockquotes — one, all, or pick from many. |
 | [pi-loop-police/](extensions/pi-loop-police/) | My tuned config for the [pi-loop-police](https://www.npmjs.com/package/pi-loop-police) package. |
 
 bash-guard, output-guard and rewind are adapted from

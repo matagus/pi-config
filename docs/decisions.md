@@ -103,4 +103,9 @@ Related cleanup and choices:
 - The pr-review-approve skill points only at the local `review-pr` prompt.
 - The local `bookmark.ts` extension is unrelated to the removed pi-bookmark
   package and stays.
+- The local `copy.ts` extension replaces the removed pi-copy-code and
+  pi-copy-prompt packages: one keybinding (Ctrl+Alt+Y) opens a picker for the
+  draft, the last answer (full or prose-only), code blocks and blockquotes.
+  Keybinding-only on purpose — pi's built-in `/copy` already copies the last
+  answer.
 - Orphaned prompt-stash data under `kendex/` deleted.
